@@ -1,0 +1,55 @@
+/* اوربیگامی — game.css : صفحه‌ی بازی (HUD، کنترل‌ها، نتیجه) */
+#sc-play { padding: 0; }
+#sc-play .stage { position: absolute; inset: 0; touch-action: none; }
+#sc-play canvas#gc { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+.hud-top { position: absolute; top: 0; left: 0; right: 0; z-index: 5; display: flex; align-items: center; gap: 8px; padding: calc(var(--sat) + 8px) calc(var(--sar) + 10px) 6px calc(var(--sal) + 10px); pointer-events: none; }
+.hud-top > * { pointer-events: auto; }
+.hud-top .mid { flex: 1; min-width: 0; text-align: center; line-height: 1.35; pointer-events: none; }
+.hud-top .mid b { display: block; font-weight: 900; font-size: .98rem; text-shadow: 0 2px 0 rgba(0, 0, 0, .55); }
+.hud-top .mid span { font-size: .74rem; color: var(--muted); }
+.round-btn { position: relative; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; background: var(--paper); background-image: var(--grain); color: var(--ink); box-shadow: 0 4px 0 var(--paper3), 0 8px 14px rgba(0, 0, 0, .35); touch-action: manipulation; transition: transform .12s var(--ease), box-shadow .12s, filter .2s; }
+.round-btn:active, .round-btn.pressed { transform: translateY(3px); box-shadow: 0 1px 0 var(--paper3), 0 3px 6px rgba(0, 0, 0, .35); }
+.round-btn.on { background: var(--sky); box-shadow: 0 4px 0 var(--sky2), 0 8px 14px rgba(0, 0, 0, .35); }
+.round-btn.off { filter: grayscale(.8) brightness(.8); pointer-events: none; }
+.round-btn .cnt { position: absolute; bottom: -4px; inset-inline-end: -4px; min-width: 20px; height: 20px; border-radius: 10px; padding: 0 5px; background: var(--terraW); color: #fff; font-size: .7rem; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+.goals { position: absolute; z-index: 5; top: calc(var(--sat) + 60px); inset-inline: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; flex-wrap: wrap; padding: 0 12px; }
+.goal { display: flex; align-items: center; gap: 5px; padding: 2px 10px; border-radius: 999px; background: rgba(20, 27, 54, .62); font-size: .72rem; font-weight: 800; color: var(--text); transition: background .3s, color .3s, transform .3s var(--ease); }
+.goal.ok { background: var(--tealW); color: #fff; transform: scale(1.08); }
+.goal.bad { opacity: .5; text-decoration: line-through; }
+.shots { display: flex; gap: 3px; direction: ltr; font-size: 1.05rem; }
+.shots i { font-style: normal; transition: opacity .3s, transform .3s var(--ease); }
+.shots i.used { opacity: .22; filter: grayscale(1); transform: scale(.8); }
+.readout { position: absolute; z-index: 5; top: calc(var(--sat) + 96px); inset-inline: 0; display: flex; justify-content: center; pointer-events: none; }
+.readout div { padding: 2px 14px; border-radius: 999px; background: rgba(20, 27, 54, .7); font-size: .8rem; font-weight: 800; letter-spacing: .02em; direction: ltr; }
+.readout.hidden { display: none; }
+.ctl { direction: ltr; position: absolute; z-index: 6; bottom: calc(var(--sab) + 12px); display: flex; gap: 10px; align-items: flex-end; padding: 0 calc(var(--sar) + 12px) 0 calc(var(--sal) + 12px); inset-inline: 0; justify-content: space-between; pointer-events: none; }
+.ctl > * { pointer-events: auto; }
+.ctl .cluster { display: grid; grid-template-columns: 52px 52px; gap: 4px 8px; direction: ltr; }
+.ctl .cluster .round-btn { width: 52px; height: 52px; font-size: 1.1rem; font-weight: 900; }
+.ctl .cluster .lbl { grid-column: 1 / -1; text-align: center; font-size: .7rem; font-weight: 800; line-height: 1.2; color: var(--paper2); text-shadow: 0 1px 0 rgba(0, 0, 0, .7), 0 0 8px rgba(8, 10, 32, .8); direction: rtl; }
+.ctl .side { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.launch-btn { width: 88px; height: 88px; border-radius: 50%; font-weight: 900; font-size: 1.05rem; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, .35); background: radial-gradient(circle at 35% 30%, #cf6244, var(--terraW) 60%, var(--terraW2)); box-shadow: 0 6px 0 #7a311c, 0 14px 22px rgba(0, 0, 0, .45); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; touch-action: manipulation; transition: transform .12s var(--ease), box-shadow .12s, filter .2s; animation: pulse 2.2s ease-in-out infinite; }
+.launch-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #8c3a20, 0 6px 10px rgba(0, 0, 0, .45); animation: none; }
+.launch-btn.off { filter: grayscale(.8) brightness(.7); animation: none; pointer-events: none; }
+.launch-btn .em { font-size: 1.7rem; }
+.ctl .hidden { visibility: hidden; }
+.freeze-veil { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 60%, transparent 40%, rgba(127, 178, 224, .22)); opacity: 0; transition: opacity .3s; }
+.freeze-veil.on { opacity: 1; }
+.prog-over { position: absolute; inset: 0; z-index: 8; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 14px; background: rgba(8, 12, 28, .7); }
+.fold-anim { width: 90px; height: 90px; position: relative; animation: spin 1.8s linear infinite; }
+.fold-anim i { position: absolute; inset: 0; background: var(--paper); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: .9; }
+.fold-anim i:nth-child(2) { transform: rotate(90deg); background: var(--mustard); } .fold-anim i:nth-child(3) { transform: rotate(180deg); background: var(--terra); } .fold-anim i:nth-child(4) { transform: rotate(270deg); background: var(--teal); }
+
+/* ---------- نتیجه ---------- */
+.result .banner { text-align: center; margin: -4px 0 8px; }
+.result .banner .h1 { font-size: 1.6rem; }
+.result .stars { justify-content: center; margin: 6px 0 10px; }
+.result .rew { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.result .rew .chip { font-size: .95rem; padding: 5px 14px; animation: popIn .5s var(--ease) both; }
+.result .goalsl { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.result .goalsl div { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: rgba(43, 33, 24, .08); font-weight: 800; font-size: .9rem; }
+.result .goalsl div.ok { background: rgba(63, 167, 150, .22); }
+.result .xpbar { margin: 10px 0 2px; }
+.result .newcard { margin: 12px auto 4px; width: 118px; }
+
+@media (max-width: 340px) { .ctl .cluster { grid-template-columns: 44px 44px; } .ctl .cluster .round-btn { width: 44px; height: 44px; } }
